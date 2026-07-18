@@ -1,5 +1,7 @@
 import { db, auth } from '../firebase-init.js';
-import { collection, addDoc, getDocs, getDoc, query, orderBy, updateDoc, doc, where } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+import {
+    collection, addDoc, getDocs, getDoc, query, orderBy, updateDoc, doc, where, deleteDoc
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
 import { signOut } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
 
 const modal = document.getElementById("attendanceModal");
@@ -59,6 +61,35 @@ window.adjustTime = async (id) => {
     }
 };
 
+// Delete Session
+window.deleteSession = async (id, title) => {
+    const result = await Swal.fire({
+        title: `Delete "${title}"?`,
+        text: "This will also remove everyone's attendance records for this session. This cannot be undone.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete',
+        confirmButtonColor: '#C9575A'
+    });
+
+    if (!result.isConfirmed) return;
+
+    try {
+        // 1. Delete any attendance records tied to this session
+        const q = query(collection(db, "attendance"), where("sessionId", "==", id));
+        const snapshot = await getDocs(q);
+        await Promise.all(snapshot.docs.map(recordDoc => deleteDoc(recordDoc.ref)));
+
+        // 2. Delete the session itself
+        await deleteDoc(doc(db, "active_attendance", id));
+
+        Swal.fire("Deleted", "The session and its attendance records have been removed.", "success");
+        loadSessions();
+    } catch (e) {
+        Swal.fire("Error", e.message, "error");
+    }
+};
+
 // Export CSV
 window.exportToCSV = async (sessionId, title) => {
     const q = query(collection(db, "attendance"), where("sessionId", "==", sessionId));
@@ -96,6 +127,7 @@ async function loadSessions() {
                 <div class="session-actions">
                     <button onclick="adjustTime('${doc.id}')">Adjust</button>
                     <button class="btn-accent" onclick="exportToCSV('${doc.id}', '${d.title}')">Export CSV</button>
+                    <button class="btn-danger" onclick="deleteSession('${doc.id}', '${d.title.replace(/'/g, "\\'")}')">Delete</button>
                 </div>
             </td>
         </tr>`;

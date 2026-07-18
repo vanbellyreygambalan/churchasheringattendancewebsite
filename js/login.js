@@ -29,15 +29,39 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
 
         // 2. Fetch user role
         const userDoc = await getDoc(doc(db, "users", user.uid));
-        
-        if (userDoc.exists()) {
-            const role = userDoc.data().role;
-            Swal.fire("Success", "Welcome back!", "success").then(() => {
-                window.location.href = role === 'admin' ? "views/admin/dashboard.html" : "views/user/dashboard.html";
-            });
-        } else {
+
+        if (!userDoc.exists()) {
             Swal.fire("Error", "User profile not found in database.", "error");
+            return;
         }
+
+        const role = userDoc.data().role;
+
+        // 3. Admins get a choice: go to the admin dashboard, or view as a regular user
+        if (role === 'admin') {
+            const choice = await Swal.fire({
+                title: "Welcome back, Admin!",
+                text: "How would you like to continue?",
+                icon: "question",
+                showDenyButton: true,
+                confirmButtonText: "Continue as Admin",
+                denyButtonText: "Continue as User"
+            });
+
+            if (choice.isDenied) {
+                window.location.href = "views/user/dashboard.html";
+            } else {
+                // Confirmed, or dismissed some other way — default to admin
+                window.location.href = "views/admin/dashboard.html";
+            }
+            return;
+        }
+
+        // 4. Regular users go straight to their dashboard
+        Swal.fire("Success", "Welcome back!", "success").then(() => {
+            window.location.href = "views/user/dashboard.html";
+        });
+
     } catch (error) {
         Swal.fire("Login Failed", error.message, "error");
     }

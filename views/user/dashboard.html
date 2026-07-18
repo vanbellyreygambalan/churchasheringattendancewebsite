@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CGCF Dashboard</title>
+
+    <!-- Fonts: Fraunces for headings, Inter for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../../styles/style.css">
+</head>
+<body class="dashboard-body">
+
+    <nav class="navbar">
+        <div class="brand">CGCF <span>Ushering Ministry</span></div>
+        <ul>
+            <li><a href="dashboard.html">Home</a></li>
+            <li><a href="#attendance">Attendance</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><button id="logoutBtn" class="logout-btn">Logout</button></li>
+        </ul>
+    </nav>
+
+    <div class="dashboard-container">
+
+        <div class="welcome-block">
+            <span class="eyebrow">USHERING MINISTRY PORTAL</span>
+            <h2>Welcome back, <span id="userName">Loading...</span></h2>
+        </div>
+
+        <div class="hero-gallery">
+            <div class="gallery-item" data-caption="Sunday Service">
+                <img src="../../assets/gallery/usher1.jpg" alt="Ushering team greeting members at the door">
+            </div>
+            <div class="gallery-item" data-caption="Serving Together">
+                <img src="../../assets/gallery/usher2.jpg" alt="Ushering team serving during a service">
+            </div>
+            <div class="gallery-item" data-caption="Fellowship Family">
+                <img src="../../assets/gallery/usher3.jpg" alt="Fellowship gathered together">
+            </div>
+        </div>
+
+        <div id="attendance" class="attendance-card">
+            <h3>Attendance Section</h3>
+            <p class="attendance-sub">Serving today? Mark your attendance so your team knows you're here.</p>
+            <button id="markAttendanceBtn">Mark My Attendance</button>
+        </div>
+
+    </div>
+
+    <script type="module" src="../../js/dashboard.js"></script>
+</body>
+</html>

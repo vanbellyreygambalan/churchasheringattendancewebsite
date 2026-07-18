@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+
+    <!-- Fonts: Fraunces for headings, Inter for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../../styles/style.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <div class="admin-sidebar">
+            <h2 class="brand">CGCF <span>Admin</span></h2>
+            <span class="eyebrow">USHERING MINISTRY PORTAL</span>
+            <ul>
+                <li><a href="dashboard.html">Manage Users</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+        <div class="admin-content">
+            <span class="eyebrow">USER MANAGEMENT</span>
+            <h2>Manage Users</h2>
+            <div class="admin-table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="userTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="../../js/admin/admin-dashboard.js"></script>
+</body>
+</html>

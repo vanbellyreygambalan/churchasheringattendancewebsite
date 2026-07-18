@@ -1,0 +1,755 @@
+/* ==========================================================================
+   CGCF Ashering Attendance — Auth Screens
+   Design concept: morning light through a chapel window.
+   The card's arched crown + radial glow is the signature element;
+   everything else stays quiet so that reads as the one deliberate risk.
+   ========================================================================== */
+
+:root {
+  --teal: #1E8A8F;       /* primary action, bright teal from the logo gradient */
+  --teal-deep: #123F4A;  /* headings, deep teal/navy from the logo's lower edge */
+  --navy: #16324A;       /* pressed/hover states, strongest ink */
+  --linen: #FCFBF8;      /* page background base, kept near-white like the mark */
+  --gold: #F0B93D;       /* sunburst accent, links */
+  --gold-deep: #C98F1E;  /* link/button hover */
+  --ink: #26333A;        /* body text */
+  --gold-pale: #F7E3B0;  /* hairlines, soft highlight */
+  --white: #FFFFFF;
+  --shadow: 0 20px 45px -18px rgba(18, 63, 74, 0.32);
+  --shadow-soft: 0 8px 20px -10px rgba(18, 63, 74, 0.22);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse 900px 500px at 50% -10%, rgba(240, 185, 61, 0.18), transparent 60%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--linen) 55%, #F5F1E7 100%);
+  padding: 40px 20px;
+}
+
+/* ---------- Signature card: the "chapel window" ---------- */
+
+.login-container {
+  position: relative;
+  background: var(--white);
+  padding: 3rem 2.25rem 2.25rem;
+  border-radius: 130px 130px 20px 20px;
+  box-shadow: var(--shadow);
+  width: 320px;
+  text-align: center;
+  border: 1px solid rgba(61, 43, 79, 0.06);
+  animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* glow suggesting the logo's own sunburst, shining down through the arch */
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(240, 185, 61, 0.4) 0%, rgba(240, 185, 61, 0) 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* thin arch outline tracing the crown of the card */
+.login-container::after {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  height: 90px;
+  border: 1px solid var(--gold-pale);
+  border-bottom: none;
+  border-radius: 110px 110px 0 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.login-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.logo {
+  width: 128px;
+  height: auto;
+  display: block;
+  margin: 0 auto 6px;
+  mix-blend-mode: multiply; /* blends the jpg's white square into the card background */
+}
+
+/* eyebrow label above the heading */
+.login-container h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+  margin: 0.4rem 0 0.15rem;
+  letter-spacing: 0.01em;
+}
+
+.login-container h2::before {
+  content: "USHERING MINISTRY PORTAL";
+  display: block;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--gold-deep);
+  margin-bottom: 0.6rem;
+}
+
+/* ---------- Inputs ---------- */
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 9px 0;
+  border: 1.5px solid #E7DFD2;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #FCFAF6;
+  color: var(--ink);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+input::placeholder {
+  color: #9AA9AE;
+}
+
+input:hover {
+  border-color: #D8C9A8;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(240, 185, 61, 0.16);
+}
+
+/* ---------- Button ---------- */
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-deep) 130%);
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px -10px rgba(240, 185, 61, 0.5);
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px -8px rgba(18, 63, 74, 0.4);
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold-deep);
+  outline-offset: 3px;
+}
+
+/* ---------- Links & footer ---------- */
+
+.login-container p {
+  font-size: 0.85rem;
+  color: #6B6072;
+  margin: 14px 0 0;
+}
+
+.login-container p:first-of-type {
+  margin-top: 18px;
+  padding-top: 16px;
+  position: relative;
+}
+
+/* dotted "pew row" divider before the link block */
+.login-container p:first-of-type::before {
+  content: "· · ·";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  letter-spacing: 6px;
+  color: var(--gold-pale);
+  font-size: 0.8rem;
+}
+
+a {
+  color: var(--teal);
+  text-decoration: none;
+  font-weight: 600;
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  transition: background-size 0.25s ease, color 0.25s ease;
+  padding-bottom: 1px;
+}
+
+a:hover {
+  color: var(--gold-deep);
+  background-image: linear-gradient(var(--gold-deep), var(--gold-deep));
+  background-size: 100% 1.5px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--teal-deep);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+#message {
+  color: var(--gold-deep);
+  margin-top: 14px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  min-height: 1.1em;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 380px) {
+  .login-container {
+    width: 100%;
+    max-width: 320px;
+    padding: 2.5rem 1.5rem 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login-container {
+    animation: none;
+  }
+  button:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Dashboard
+   Same "morning light" language as the auth screens, stretched to a full
+   page: a teal nav bar, a warm welcome header, then a gallery + attendance
+   call-to-action as the two things a volunteer actually comes here to do.
+   ========================================================================== */
+
+.dashboard-body {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+}
+
+/* ---------- Navbar ---------- */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 2rem;
+  background: linear-gradient(120deg, var(--teal-deep) 0%, var(--teal) 130%);
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 4px 16px -6px rgba(18, 63, 74, 0.35);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.navbar .brand {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.01em;
+}
+
+.navbar .brand span {
+  color: var(--gold);
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0;
+  padding: 0;
+}
+
+.navbar a {
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background-image: linear-gradient(var(--gold), var(--gold));
+  background-size: 0% 2px;
+  background-repeat: no-repeat;
+  background-position: left bottom;
+  padding-bottom: 4px;
+  transition: color 0.2s ease, background-size 0.25s ease;
+}
+
+.navbar a:hover {
+  color: var(--white);
+  background-size: 100% 2px;
+}
+
+.navbar a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.logout-btn {
+  width: auto;
+  padding: 8px 18px;
+  margin: 0;
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.55);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: none;
+}
+
+.logout-btn:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--teal-deep);
+  transform: none;
+  box-shadow: 0 6px 16px -6px rgba(240, 185, 61, 0.6);
+}
+
+/* ---------- Page container ---------- */
+
+.dashboard-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+.welcome-block {
+  margin-bottom: 2rem;
+}
+
+.welcome-block .eyebrow {
+  display: block;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--gold-deep);
+  margin-bottom: 0.4rem;
+}
+
+.welcome-block h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+  margin: 0;
+}
+
+.welcome-block #userName {
+  color: var(--teal);
+}
+
+/* ---------- Hero gallery ---------- */
+
+.hero-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  aspect-ratio: 4 / 3;
+  box-shadow: var(--shadow-soft);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.06);
+}
+
+.gallery-item::after {
+  content: attr(data-caption);
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 10px 12px 8px;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  background: linear-gradient(0deg, rgba(18, 63, 74, 0.85) 0%, rgba(18, 63, 74, 0) 100%);
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover::after {
+  transform: translateY(0);
+}
+
+/* ---------- Attendance card ---------- */
+
+.attendance-card {
+  position: relative;
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid var(--gold-pale);
+  box-shadow: var(--shadow);
+  text-align: center;
+  overflow: hidden;
+}
+
+.attendance-card::before {
+  content: "";
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(240, 185, 61, 0.25) 0%, rgba(240, 185, 61, 0) 70%);
+  pointer-events: none;
+}
+
+.attendance-card h3 {
+  position: relative;
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--teal-deep);
+  margin: 0 0 0.4rem;
+}
+
+.attendance-card p.attendance-sub {
+  position: relative;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.9rem;
+  color: #6B7A80;
+  margin: 0 0 1.4rem;
+}
+
+#markAttendanceBtn {
+  position: relative;
+  width: auto;
+  min-width: 240px;
+  margin: 0 auto;
+  padding: 14px 32px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 720px) {
+  .navbar {
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .navbar ul {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .hero-gallery {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Admin Dashboard
+   Same system, arranged around the one thing an admin actually does here:
+   scan a list of people and change a status. Sidebar carries the brand,
+   the table carries the information.
+   ========================================================================== */
+
+.admin-body {
+  display: block;
+  min-height: 100vh;
+  padding: 0;
+  background: var(--linen);
+}
+
+.admin-layout {
+  display: flex;
+  align-items: stretch;
+  min-height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+
+.admin-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  background: linear-gradient(165deg, var(--teal-deep) 0%, var(--navy) 130%);
+  color: var(--white);
+  padding: 1.75rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.admin-sidebar .brand {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0 0 0.15rem;
+}
+
+.admin-sidebar .brand span {
+  color: var(--gold);
+}
+
+.admin-sidebar .eyebrow {
+  display: block;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1.75rem;
+}
+
+.admin-sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-sidebar a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background-image: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.admin-sidebar a:hover {
+  background: rgba(240, 185, 61, 0.16);
+  color: var(--gold);
+}
+
+.admin-sidebar a:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.admin-sidebar li:last-child {
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.admin-sidebar li:last-child a {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.admin-sidebar li:last-child a:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--white);
+}
+
+/* ---------- Content ---------- */
+
+.admin-content {
+  flex-grow: 1;
+  padding: 2.5rem 2.5rem 3rem;
+}
+
+.admin-content .eyebrow {
+  display: block;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--gold-deep);
+  margin-bottom: 0.4rem;
+}
+
+.admin-content h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.7rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+  margin: 0 0 1.5rem;
+}
+
+/* ---------- Table ---------- */
+
+.admin-table-wrap {
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid var(--gold-pale);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: 14px 18px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+thead th {
+  background: var(--teal-deep);
+  color: var(--white);
+  font-family: 'Inter', Arial, sans-serif;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+tbody tr {
+  border-bottom: 1px solid #EFE7D6;
+  transition: background 0.15s ease;
+}
+
+tbody tr:last-child {
+  border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+  background: #FCFAF4;
+}
+
+tbody tr:hover {
+  background: rgba(240, 185, 61, 0.08);
+}
+
+/* role badge (wrap the role text in <span class="role-badge role-admin|role-user">) */
+
+.role-badge {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: capitalize;
+}
+
+.role-badge.role-admin {
+  background: rgba(240, 185, 61, 0.18);
+  color: var(--gold-deep);
+}
+
+.role-badge.role-user {
+  background: rgba(30, 138, 143, 0.12);
+  color: var(--teal-deep);
+}
+
+/* action buttons inside the table stay small, not full-width like the auth button */
+
+.action-cell button {
+  width: auto;
+  margin: 0;
+  padding: 7px 16px;
+  font-size: 0.82rem;
+  border-radius: 999px;
+  box-shadow: none;
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-deep) 130%);
+}
+
+.action-cell button:hover {
+  transform: none;
+  filter: brightness(1.08);
+  box-shadow: 0 6px 14px -6px rgba(30, 138, 143, 0.45);
+}
+
+@media (max-width: 800px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  .admin-sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+  }
+  .admin-sidebar .eyebrow {
+    margin-bottom: 0;
+    width: 100%;
+  }
+  .admin-sidebar ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .admin-sidebar li:last-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+  .admin-content {
+    padding: 1.5rem;
+  }
+  .admin-table-wrap {
+    overflow-x: auto;
+  }
+}

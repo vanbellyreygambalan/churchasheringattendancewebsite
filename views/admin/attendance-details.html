@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Details</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../../styles/style.css">
+</head>
+<body class="admin-body">
+    <div class="page-shell">
+        <span class="eyebrow">ATTENDANCE</span>
+        <h2 id="sessionTitle">Attendance Details</h2>
+        <button onclick="window.history.back()" class="btn-cta btn-secondary">&larr; Back</button>
+
+        <div class="admin-table-wrap">
+            <table>
+                <thead><tr><th>Name</th><th>Timestamp</th></tr></thead>
+                <tbody id="detailsBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script type="module">
+        import { auth, db } from '../../js/firebase-init.js';
+        import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+        import { collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/12.16.0/firebase-firestore.js";
+
+        const params = new URLSearchParams(window.location.search);
+        const sessionId = params.get('id');
+        document.getElementById('sessionTitle').innerText = "Attendance for: " + decodeURIComponent(params.get('title'));
+
+        async function loadDetails() {
+            const tbody = document.getElementById('detailsBody');
+            tbody.innerHTML = `<tr><td colspan="2">Loading…</td></tr>`;
+
+            try {
+                const q = query(collection(db, "attendance"), where("sessionId", "==", sessionId));
+                const snapshot = await getDocs(q);
+
+                if (snapshot.empty) {
+                    tbody.innerHTML = `<tr><td colspan="2">No one has marked attendance for this session yet.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = "";
+                snapshot.forEach(doc => {
+                    const d = doc.data();
+                    tbody.innerHTML += `<tr><td>${d.userName}</td><td>${d.timestamp.toDate().toLocaleString()}</td></tr>`;
+                });
+            } catch (e) {
+                tbody.innerHTML = `<tr><td colspan="2">Could not load attendance: ${e.message}</td></tr>`;
+            }
+        }
+
+        // Wait for Firebase to confirm who's signed in before querying —
+        // otherwise the read can fire while request.auth is still null
+        // and get silently denied by the security rules.
+        onAuthStateChanged(auth, (user) => {
+            if (!user) {
+                window.location.href = "../auth/login.html";
+                return;
+            }
+            loadDetails();
+        });
+    </script>
+</body>
+</html>

@@ -17,7 +17,7 @@
 <body class="dashboard-body">
 
     <nav class="navbar">
-        <div class="brand">CGCF <span>Ushering Ministry</span></div>
+        <div class="brand">CGCF <span>Attendance</span></div>
         <ul>
             <li><a href="dashboard.html">Home</a></li>
             <li><a href="#attendance">Attendance</a></li>
@@ -49,7 +49,12 @@
         <div id="attendance" class="attendance-card">
             <h3>Attendance Section</h3>
             <p class="attendance-sub">Serving today? Mark your attendance so your team knows you're here.</p>
-            <button id="markAttendanceBtn">Mark My Attendance</button>
+
+            <div class="session-status" id="sessionStatus">
+                <p class="session-empty">Checking for an open session…</p>
+            </div>
+
+            <button id="markAttendanceBtn" disabled>Mark My Attendance</button>
         </div>
 
     </div>

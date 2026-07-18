@@ -62,7 +62,7 @@
         // and get silently denied by the security rules.
         onAuthStateChanged(auth, (user) => {
             if (!user) {
-                window.location.href = "../auth/index.html";
+                window.location.href = "../../index.html";
                 return;
             }
             loadDetails();

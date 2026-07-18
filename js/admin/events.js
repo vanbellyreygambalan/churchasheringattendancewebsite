@@ -106,7 +106,7 @@ async function loadEvents() {
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
     await signOut(auth);
-    window.location.href = "../auth/index.html";
+    window.location.href = "../../index.html";
 });
 
 loadEvents();

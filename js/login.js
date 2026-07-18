@@ -33,7 +33,7 @@ document.getElementById('loginBtn').addEventListener('click', async () => {
         if (userDoc.exists()) {
             const role = userDoc.data().role;
             Swal.fire("Success", "Welcome back!", "success").then(() => {
-                window.location.href = role === 'admin' ? "../admin/dashboard.html" : "../user/dashboard.html";
+                window.location.href = role === 'admin' ? "views/admin/dashboard.html" : "views/user/dashboard.html";
             });
         } else {
             Swal.fire("Error", "User profile not found in database.", "error");

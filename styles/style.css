@@ -389,54 +389,124 @@ a:focus-visible {
   color: var(--teal);
 }
 
-/* ---------- Hero gallery ---------- */
+/* ---------- Hero carousel ---------- */
 
-.hero-gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.gallery-item {
+.hero-carousel {
   position: relative;
+  margin-top: 20px;
+  border-radius: 18px;
   overflow: hidden;
-  border-radius: 14px;
-  aspect-ratio: 4 / 3;
-  box-shadow: var(--shadow-soft);
+  box-shadow: var(--shadow);
+  aspect-ratio: 16 / 7;
+  background: #EFE7D6;
 }
 
-.gallery-item img {
+.carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.carousel-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.gallery-item:hover img {
-  transform: scale(1.06);
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(18, 63, 74, 0.55);
+  color: var(--white);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: none;
+  backdrop-filter: blur(2px);
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.gallery-item::after {
-  content: attr(data-caption);
+.carousel-arrow:hover {
+  background: var(--gold);
+  color: var(--teal-deep);
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: none;
+}
+
+.carousel-prev {
+  left: 14px;
+}
+
+.carousel-next {
+  right: 14px;
+}
+
+.carousel-dots {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  padding: 10px 12px 8px;
-  font-family: 'Inter', Arial, sans-serif;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--white);
-  background: linear-gradient(0deg, rgba(18, 63, 74, 0.85) 0%, rgba(18, 63, 74, 0) 100%);
-  transform: translateY(100%);
-  transition: transform 0.3s ease;
+  bottom: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
 }
 
-.gallery-item:hover::after {
-  transform: translateY(0);
+.carousel-dot {
+  width: auto;
+  height: 8px;
+  width: 8px;
+  margin: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 1px rgba(18, 63, 74, 0.25);
+  cursor: pointer;
+  transition: background 0.2s ease, width 0.2s ease;
+}
+
+.carousel-dot:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.carousel-dot.active {
+  background: var(--gold);
+  width: 22px;
+  border-radius: 5px;
+}
+
+@media (max-width: 720px) {
+  .hero-carousel {
+    aspect-ratio: 4 / 3;
+  }
+  .carousel-arrow {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    transition: none;
+  }
 }
 
 /* ---------- Attendance card ---------- */
@@ -499,9 +569,6 @@ a:focus-visible {
   .navbar ul {
     flex-wrap: wrap;
     gap: 14px;
-  }
-  .hero-gallery {
-    grid-template-columns: 1fr;
   }
 }
 

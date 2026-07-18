@@ -64,7 +64,7 @@ async function updateRole(uid, newRole) {
 
 document.getElementById("logoutBtn").addEventListener("click", async () => {
     await signOut(auth);
-    window.location.href = "../auth/index.html";
+    window.location.href = "../../index.html";
 });
 
 loadUsers();

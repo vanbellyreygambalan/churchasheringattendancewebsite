@@ -39,7 +39,7 @@ document.getElementById('registerBtn').addEventListener('click', async () => {
         }).then((result) => {
             if (result.isConfirmed) {
                 // Redirect immediately after clicking "Okay"
-                window.location.href = "login.html";
+                window.location.href = "../../index.html";
             }
         });
 

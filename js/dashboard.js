@@ -36,7 +36,7 @@ onAuthStateChanged(auth, async (user) => {
 
 document.getElementById('logoutBtn').addEventListener('click', async () => {
     await signOut(auth);
-    window.location.href = "../auth/login.html";
+    window.location.href = "../auth/index.html";
 });
 
 // --- Find the most recent active_attendance session and watch its clock ---

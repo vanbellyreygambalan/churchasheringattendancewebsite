@@ -8,6 +8,7 @@ import {
 const userNameEl = document.getElementById('userName');
 const sessionStatusEl = document.getElementById('sessionStatus');
 const markBtn = document.getElementById('markAttendanceBtn');
+const eventsListEl = document.getElementById('eventsList');
 
 let countdownTimer = null;
 let currentUser = null;
@@ -30,6 +31,7 @@ onAuthStateChanged(auth, async (user) => {
     }
 
     loadActiveSession();
+    loadUpcomingEvents();
 });
 
 document.getElementById('logoutBtn').addEventListener('click', async () => {
@@ -136,6 +138,46 @@ function updateCountdown(expiresAt) {
     timerEl.textContent = h > 0
         ? `Closes in ${h}:${pad(m)}:${pad(s)}`
         : `Closes in ${pad(m)}:${pad(s)}`;
+}
+
+// --- Load the next few upcoming fellowship events ---
+async function loadUpcomingEvents() {
+    try {
+        const q = query(
+            collection(db, "events"),
+            orderBy("eventDate", "asc")
+        );
+        const snapshot = await getDocs(q);
+
+        const now = new Date();
+        const upcoming = snapshot.docs
+            .map(d => ({ id: d.id, ...d.data(), eventDate: d.data().eventDate.toDate() }))
+            .filter(e => e.eventDate >= now)
+            .slice(0, 5);
+
+        if (upcoming.length === 0) {
+            eventsListEl.innerHTML = `<p class="events-empty">No upcoming events right now — check back soon.</p>`;
+            return;
+        }
+
+        const monthFmt = new Intl.DateTimeFormat('en', { month: 'short' });
+        const timeFmt = new Intl.DateTimeFormat('en', { hour: 'numeric', minute: '2-digit' });
+
+        eventsListEl.innerHTML = upcoming.map(e => `
+            <div class="event-item">
+                <div class="event-date-badge">
+                    <span class="event-month">${monthFmt.format(e.eventDate).toUpperCase()}</span>
+                    <span class="event-day">${e.eventDate.getDate()}</span>
+                </div>
+                <div class="event-details">
+                    <p class="event-title">${e.title}</p>
+                    <p class="event-meta">${timeFmt.format(e.eventDate)}${e.location ? ' · ' + e.location : ''}</p>
+                </div>
+            </div>
+        `).join('');
+    } catch (e) {
+        eventsListEl.innerHTML = `<p class="events-empty">Could not load events: ${e.message}</p>`;
+    }
 }
 
 // --- Mark attendance for the current open session ---

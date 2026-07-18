@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Events | Admin Dashboard</title>
+
+    <!-- Fonts: Fraunces for headings, Inter for everything else -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link rel="stylesheet" href="../../styles/style.css">
+</head>
+<body class="admin-body">
+    <div class="admin-layout">
+        <div class="admin-sidebar">
+            <h2 class="brand">CGCF <span>Admin</span></h2>
+            <span class="eyebrow">USHERING MINISTRY PORTAL</span>
+            <ul>
+                <li><a href="dashboard.html">Manage Users</a></li>
+                <li><a href="attendance.html">Attendance</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="#" id="logoutBtn">Logout</a></li>
+            </ul>
+        </div>
+        <div class="admin-content">
+            <span class="eyebrow">EVENTS</span>
+            <h2>Fellowship Events</h2>
+
+            <button id="openModalBtn" class="btn-cta">+ Add New Event</button>
+
+            <div id="eventModal" class="modal">
+                <div class="card">
+                    <h2>Add Event</h2>
+                    <input type="text" id="eventTitle" placeholder="Event title (e.g., Youth Retreat)">
+
+                    <span class="field-label">Date &amp; time</span>
+                    <div class="field-row">
+                        <input type="date" id="eventDate">
+                        <input type="time" id="eventTime">
+                    </div>
+
+                    <input type="text" id="eventLocation" placeholder="Location (optional)">
+                    <textarea id="eventNotes" placeholder="Notes (optional)"></textarea>
+
+                    <button id="createEventBtn">Save Event</button>
+                    <button id="closeModalBtn" class="btn-secondary">Close</button>
+                </div>
+            </div>
+
+            <div class="admin-table-wrap">
+                <table>
+                    <thead><tr><th>Title</th><th>Date &amp; Time</th><th>Location</th><th>Action</th></tr></thead>
+                    <tbody id="eventBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script type="module" src="../../js/admin/events.js"></script>
+</body>
+</html>

@@ -970,3 +970,156 @@ tbody tr:hover {
   filter: none;
   box-shadow: none;
 }
+
+/* ==========================================================================
+   Events
+   Admin side reuses the same table/modal system as attendance sessions.
+   Volunteer side is a chronological list — order is the information here,
+   so a date badge (not a numbered marker) is the right structural device.
+   ========================================================================== */
+
+/* ---------- Volunteer dashboard: upcoming events list ---------- */
+
+.events-card {
+  position: relative;
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: 20px;
+  border: 1px solid var(--gold-pale);
+  box-shadow: var(--shadow);
+}
+
+.events-card h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.3rem;
+  color: var(--teal-deep);
+  margin: 0 0 1.25rem;
+}
+
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.event-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background 0.15s ease;
+}
+
+.event-item:hover {
+  background: #FAF8F3;
+}
+
+.event-date-badge {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: linear-gradient(160deg, var(--teal-deep) 0%, var(--navy) 130%);
+  color: var(--white);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.event-date-badge .event-month {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold);
+  margin-bottom: 2px;
+}
+
+.event-date-badge .event-day {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.event-details {
+  min-width: 0;
+}
+
+.event-title {
+  font-family: 'Fraunces', Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--teal-deep);
+  margin: 0 0 2px;
+}
+
+.event-meta {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.82rem;
+  color: #6B7A80;
+  margin: 0;
+}
+
+.events-empty {
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.9rem;
+  color: #6B7A80;
+  margin: 0;
+}
+
+/* ---------- Admin: event form extras ---------- */
+
+.field-row {
+  display: flex;
+  gap: 10px;
+}
+
+.field-row input {
+  flex: 1;
+}
+
+.field-label {
+  display: block;
+  text-align: left;
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--teal-deep);
+  margin: 10px 0 -2px;
+}
+
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 9px 0;
+  border: 1.5px solid #E7DFD2;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background: #FCFAF6;
+  color: var(--ink);
+  resize: vertical;
+  min-height: 70px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 4px rgba(240, 185, 61, 0.16);
+}
+
+/* delete action in the admin events table */
+.btn-danger {
+  background: linear-gradient(135deg, #C9575A 0%, #8F2E30 130%);
+}
+
+.btn-danger:hover {
+  box-shadow: 0 10px 20px -8px rgba(143, 46, 48, 0.5);
+}
